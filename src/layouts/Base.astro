@@ -50,7 +50,6 @@ const navItems = header.nav
   <meta property="og:locale" content="fa_IR">
   <meta name="theme-color" content="#F6F6F3">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
-  <!-- اگر جاوااسکریپت باشد، حرکت‌های صفحه فعال می‌شوند؛ اگر نباشد، همه‌چیز از اول کامل نمایش داده می‌شود. -->
   <script is:inline src="/js/early.js"></script>
 </head>
 <body>
@@ -59,8 +58,11 @@ const navItems = header.nav
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/">{header.name}<small>{header.tagline}</small></a>
-      <button class="menu-btn" type="button" aria-expanded="false" aria-controls="site-nav"
-        data-open={header.menuClose} data-closed={header.menu}>{header.menu}</button>
+      <div class="header-actions">
+        <a class="btn mobile-booking" href={bookingHref} target="_blank" rel="noopener noreferrer">{header.button}</a>
+        <button class="menu-btn" type="button" aria-label={header.menu} aria-expanded="false" aria-controls="site-nav"
+          data-open={header.menuClose} data-closed={header.menu}></button>
+      </div>
       <nav class="site-nav" id="site-nav" aria-label="منوی اصلی">
         {navItems.map((item) => <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) && item.href.startsWith('/') ? 'page' : undefined} {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{item.label}</a>)}
         {linkedinHref && (
@@ -71,6 +73,7 @@ const navItems = header.nav
         )}
         <a class="btn" href={bookingHref} {...(bookingHref.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{header.button}</a>
       </nav>
+      <span class="header-tagline">{header.tagline}</span>
     </div>
   </header>
 
@@ -89,7 +92,7 @@ const navItems = header.nav
       const set = (open: boolean) => {
         nav.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', String(open));
-        btn.textContent = open ? btn.dataset.open ?? '' : btn.dataset.closed ?? '';
+        btn.setAttribute('aria-label', open ? btn.dataset.open ?? '' : btn.dataset.closed ?? '');
       };
       btn.addEventListener('click', () => set(!nav.classList.contains('open')));
       nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));

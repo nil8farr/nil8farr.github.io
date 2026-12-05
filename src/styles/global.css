@@ -194,6 +194,12 @@ html.js .update.is-updating:not(.is-updated)::after { animation: line-fill .75s 
   .menu-btn::after { display: none; }
   .menu-btn[aria-expanded="true"]::before { box-shadow: none; transform: rotate(45deg); }
   .menu-btn[aria-expanded="true"]::after { display: block; transform: rotate(-45deg); }
+  @media (forced-colors: active) {
+    .menu-btn { border: 2px solid ButtonText; }
+    .menu-btn::before, .menu-btn::after { forced-color-adjust: none; background: ButtonText; }
+    .menu-btn::before { box-shadow: 0 -6px 0 ButtonText, 0 6px 0 ButtonText; }
+    .menu-btn[aria-expanded="true"]::before { box-shadow: none; }
+  }
   html:not(.js) .site-header .site-nav { display: flex; }
   html:not(.js) .menu-btn { display: none; }
   .site-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding-top: 12px; order: 4; }

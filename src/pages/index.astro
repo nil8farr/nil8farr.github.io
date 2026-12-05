@@ -17,7 +17,11 @@ while (rest) {
 <Base title={c.seo.title} description={c.seo.description} header={c.header} bookingHref={c.links.booking} linkedinHref={c.links.linkedin} footer={c.footer}>
   <div class="splash" id="splash" aria-hidden="true">
     <div class="splash-card">
-      <div class="update-bar"><span class="label">{c.hero.barLabel}</span><span>{c.hero.barContext}</span><span class="dots"><i></i><i></i><i></i></span></div>
+      <div class="update-bar">
+        <span class="label">{c.hero.barLabel}</span>
+        <span>{c.hero.barContext}</span>
+        <span class="dots"><i></i><i></i><i></i></span>
+      </div>
       <div class="splash-progress"><i></i></div>
     </div>
     <p class="splash-name">{c.header.name}</p>
@@ -65,6 +69,24 @@ while (rest) {
 </Base>
 
 <script>
+  // صفحهٔ شروع: نوار به‌روزرسانی پر می‌شود و کنار می‌رود. با کلیک یا Esc زودتر کنار می‌رود.
+  const SPLASH_TIME = 1800; // میلی‌ثانیه تا شروع کنار رفتن
+  const SPLASH_FADE = 400;
+  const rootEl = document.documentElement;
+  if (rootEl.classList.contains('splash-on')) {
+    try { sessionStorage.setItem('splashSeen', '1'); } catch (e) {}
+    let closed = false;
+    const closeSplash = () => {
+      if (closed) return;
+      closed = true;
+      rootEl.classList.add('splash-out');
+      window.setTimeout(() => rootEl.classList.remove('splash-on', 'splash-out'), SPLASH_FADE);
+    };
+    window.setTimeout(closeSplash, SPLASH_TIME);
+    document.getElementById('splash')?.addEventListener('click', closeSplash);
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSplash(); });
+  }
+
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const animate = !reduce && !location.hash && 'IntersectionObserver' in window;
   const hero = document.querySelector('.update');

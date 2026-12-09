@@ -105,8 +105,9 @@ const navItems = header.nav
       nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
       window.addEventListener('keydown', (event) => {
         if (event.key === 'Escape' && nav.classList.contains('open')) {
+          const returnFocus = nav.contains(document.activeElement) || document.activeElement === btn;
           set(false);
-          btn.focus();
+          if (returnFocus) btn.focus();
         }
       });
     }

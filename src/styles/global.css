@@ -532,6 +532,8 @@ html.bridge-motion-enabled .bridge-option-a:is([data-bridge-state="highlight"],[
 }
 #why.experience-editorial .experience-outcome-lead { font-size:28px;font-weight:750;line-height:1.65;color:var(--second);text-wrap:balance; }
 #why.experience-editorial .experience-outcome-result { font-size:28px;font-weight:750;line-height:1.65;color:var(--second);text-wrap:balance; }
+#why.experience-no-photo .wrap { grid-template-columns:minmax(0,1fr); }
+#why.experience-no-photo .promise { grid-column:1; }
 html.experience-photo-enabled #why.experience-editorial[data-photo-state="waiting"] .experience-portrait {
   transform:rotate(-6deg) translateY(16px);
 }

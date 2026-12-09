@@ -184,6 +184,7 @@ if ('IntersectionObserver' in window && !location.hash && !matchMedia('(prefers-
   const section=document.querySelector('#why.experience-editorial');
   if(!section)return;
   const photo=section.querySelector('.experience-portrait'),slot=section.querySelector('.experience-photo-slot');
+  if(!photo||!slot)return;
   const heading=section.querySelector('h2'),reduced=matchMedia('(prefers-reduced-motion:reduce)');
   let frame=0,timer=0,started=false,done=false;
   const finish=reason=>{

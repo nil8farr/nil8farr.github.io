@@ -59,9 +59,9 @@ while (rest) {
     ))}</ol>
     <div class="services-booking"><a class="btn" href={c.links.booking} {...ext}>{c.services.button}</a>{c.links.telegram && <p class="fallback">{c.services.fallbackStart}<a href={c.links.telegram} {...ext}>{c.cta.fallbackLink}</a></p>}</div>
   </div></section>
-  <section id="why" class="experience-editorial" data-photo-state="waiting" aria-labelledby="why-title"><div class="wrap">
+  <section id="why" class:list={['experience-editorial', { 'experience-no-photo': !c.why.photo }]} data-photo-state="waiting" aria-labelledby="why-title"><div class="wrap">
     <div class="experience-heading"><h2 id="why-title">{c.why.title.split(c.why.titleKeepTogether)[0]}<span class="experience-keep-together">{c.why.titleKeepTogether}</span>{c.why.title.split(c.why.titleKeepTogether)[1]}</h2><dl class="stats">{c.why.stats.map((s: any) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}</dl></div>
-    <div class="experience-spread"><div class="experience-photo-slot"><figure class="experience-portrait"><img class="why-photo" src={c.why.photo} alt={c.why.photoAlt} width="720" height="900" loading="lazy" decoding="async" /></figure></div>
+    <div class="experience-spread">{c.why.photo && <div class="experience-photo-slot"><figure class="experience-portrait"><img class="why-photo" src={c.why.photo} alt={c.why.photoAlt} width="720" height="900" loading="lazy" decoding="async" /></figure></div>}
       <ol class="steps">{c.why.steps.map((s: any) => <li class="step"><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>
     </div>
     <p class="promise"><span class="experience-outcome-lead">{c.why.promiseLead}</span><span class="experience-outcome-result">{c.why.promiseResult}</span></p>

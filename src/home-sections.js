@@ -1,3 +1,9 @@
+export function initHomeSections() {
+const onReducedChange = (query, listener) => {
+  if (query.addEventListener) query.addEventListener('change', listener);
+  else query.addListener(listener);
+};
+
 if ('IntersectionObserver' in window && !location.hash && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
   document.documentElement.classList.add('symptom-icons-enhanced', 'more-typing-enhanced', 'bridge-motion-enabled', 'experience-photo-enabled');
 }
@@ -74,7 +80,7 @@ if ('IntersectionObserver' in window && !location.hash && !matchMedia('(prefers-
   addEventListener('scroll', wake, {passive:true});
   addEventListener('resize', wake);
   document.addEventListener('visibilitychange', wake);
-  reduced.addEventListener('change', () => { if (reduced.matches) completeAll(); });
+  onReducedChange(reduced, () => { if (reduced.matches) completeAll(); });
   const observer = new IntersectionObserver(wake, {rootMargin:'-25% 0px -25% 0px'});
   [...blocks.map(block => block.node), ...rows].forEach(node => observer.observe(node));
   wake();
@@ -132,7 +138,7 @@ if ('IntersectionObserver' in window && !location.hash && !matchMedia('(prefers-
   addEventListener('scroll',attempt,{passive:true});
   addEventListener('resize',attempt);
   document.addEventListener('visibilitychange',attempt);
-  reduced.addEventListener('change',attempt);
+  onReducedChange(reduced,attempt);
   attempt();
 })();
 
@@ -168,7 +174,7 @@ if ('IntersectionObserver' in window && !location.hash && !matchMedia('(prefers-
     frame=requestAnimationFrame(tick);
   };
   frame=requestAnimationFrame(tick);
-  reduced.addEventListener('change',()=>{if(reduced.matches)finish('reduced-motion');});
+  onReducedChange(reduced,()=>{if(reduced.matches)finish('reduced-motion');});
 })();
 
 
@@ -203,7 +209,8 @@ if ('IntersectionObserver' in window && !location.hash && !matchMedia('(prefers-
   section.dataset.photoState='waiting';
   addEventListener('scroll',wake,{passive:true});addEventListener('resize',wake);
   document.addEventListener('visibilitychange',wake);
-  reduced.addEventListener('change',()=>{if(reduced.matches)finish('reduced-motion');});
+  onReducedChange(reduced,()=>{if(reduced.matches)finish('reduced-motion');});
   photo.addEventListener('transitionend',event=>{if(event.propertyName==='transform')finish('completed');});
   wake();
 })();
+}

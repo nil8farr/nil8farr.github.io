@@ -78,7 +78,7 @@ while (rest) {
 </Base>
 
 <script>
-  import '../home-sections.js';
+  import { initHomeSections } from '../home-sections.js';
   // صفحهٔ شروع: نوار به‌روزرسانی پر می‌شود و کنار می‌رود. با کلیک یا Esc زودتر کنار می‌رود.
   const SPLASH_TIME = 1800; // میلی‌ثانیه تا شروع کنار رفتن
   const SPLASH_FADE = 400;
@@ -95,6 +95,12 @@ while (rest) {
     window.setTimeout(closeSplash, SPLASH_TIME);
     document.getElementById('splash')?.addEventListener('click', closeSplash);
     window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSplash(); });
+  }
+
+  try {
+    initHomeSections();
+  } catch {
+    rootEl.classList.remove('symptom-icons-enhanced', 'more-typing-enhanced', 'bridge-motion-enabled', 'experience-photo-enabled');
   }
 
   const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

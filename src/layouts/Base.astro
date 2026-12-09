@@ -86,6 +86,12 @@ const navItems = header.nav
   </footer>
 
   <script>
+    const header = document.querySelector<HTMLElement>('.site-header');
+    const updateHeaderHeight = () => {
+      if (header) document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+    };
+    updateHeaderHeight();
+    if (header && 'ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
     const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
     const nav = document.getElementById('site-nav');
     if (btn && nav) {
@@ -93,6 +99,7 @@ const navItems = header.nav
         nav.classList.toggle('open', open);
         btn.setAttribute('aria-expanded', String(open));
         btn.setAttribute('aria-label', open ? btn.dataset.open ?? '' : btn.dataset.closed ?? '');
+        updateHeaderHeight();
       };
       btn.addEventListener('click', () => set(!nav.classList.contains('open')));
       nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));

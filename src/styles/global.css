@@ -21,9 +21,11 @@
   --page-width: 1080px;
   --section-space: 56px;
   --sticky-height: 86px;
+  --header-height: 128px;
 }
 * { box-sizing: border-box; }
 html, body { margin: 0; }
+html { scroll-padding-top: var(--header-height); }
 body { font: 17px/1.9 var(--font); color: var(--ink); background: var(--bg); -webkit-font-smoothing: antialiased; }
 a { color: inherit; }
 p { margin: 0 0 12px; }
@@ -42,7 +44,7 @@ section { padding: var(--section-space) 0; scroll-margin-top: 24px; }
 :focus-visible { outline: 3px solid var(--accent); outline-offset: 4px; }
 .skip-link { position: absolute; top: -70px; right: 16px; padding: 12px; background: var(--surface); z-index: 20; }
 .skip-link:focus { top: 12px; }
-.site-header { padding: 22px 0; }
+.site-header { position: sticky; top: 0; z-index: 15; padding: 22px 0; background: var(--bg); box-shadow: 0 1px 0 var(--line); }
 .site-header .wrap { display: flex; align-items: center; justify-content: space-between; gap: 16px; }
 .brand { font-size: 19px; font-weight: 800; text-decoration: none; }
 .brand small { display: block; font-size: 12.5px; font-weight: 400; color: var(--muted); margin-top: -4px; }

@@ -3,6 +3,8 @@ import Base from '../layouts/Base.astro';
 import { frontmatter as c } from '../copy/home.md';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer' };
+const titlePhrase = c.why.titleKeepTogether;
+const titlePhraseIndex = titlePhrase ? c.why.title.indexOf(titlePhrase) : -1;
 const introParts: { text: string; em: boolean }[] = [];
 let rest: string = c.hero.intro;
 while (rest) {
@@ -60,7 +62,7 @@ while (rest) {
     <div class="services-booking"><a class="btn" href={c.links.booking} {...ext}>{c.services.button}</a>{c.links.telegram && <p class="fallback">{c.services.fallbackStart}<a href={c.links.telegram} {...ext}>{c.cta.fallbackLink}</a></p>}</div>
   </div></section>
   <section id="why" class:list={['experience-editorial', { 'experience-no-photo': !c.why.photo }]} data-photo-state="waiting" aria-labelledby="why-title"><div class="wrap">
-    <div class="experience-heading"><h2 id="why-title">{c.why.title.split(c.why.titleKeepTogether)[0]}<span class="experience-keep-together">{c.why.titleKeepTogether}</span>{c.why.title.split(c.why.titleKeepTogether)[1]}</h2><dl class="stats">{c.why.stats.map((s: any) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}</dl></div>
+    <div class="experience-heading"><h2 id="why-title">{titlePhraseIndex >= 0 ? <>{c.why.title.slice(0, titlePhraseIndex)}<span class="experience-keep-together">{titlePhrase}</span>{c.why.title.slice(titlePhraseIndex + titlePhrase.length)}</> : c.why.title}</h2><dl class="stats">{c.why.stats.map((s: any) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}</dl></div>
     <div class="experience-spread">{c.why.photo && <div class="experience-photo-slot"><figure class="experience-portrait"><img class="why-photo" src={c.why.photo} alt={c.why.photoAlt} width="720" height="900" loading="lazy" decoding="async" /></figure></div>}
       <ol class="steps">{c.why.steps.map((s: any) => <li class="step"><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>
     </div>

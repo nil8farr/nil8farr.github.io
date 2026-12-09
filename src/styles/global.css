@@ -389,27 +389,27 @@ html.symptom-icons-enhanced .problem-edge-steps .icon-instant .symptom-state-edg
 .problem-edge-steps .symptoms > li.more { color:#2B2D31; font-weight:600; }
 .more-type-track { position:relative; display:block; flex:1; min-width:0; }
 .more-ink,.more-caret { display:none; }
-html.more-typing-enhanced .more-source {
+html.more-typing-enhanced [data-more-state="typing"] .more-source {
   position:absolute; width:1px; height:1px; padding:0; margin:-1px;
   overflow:hidden; clip:rect(0,0,0,0); white-space:nowrap; border:0;
 }
 html.more-typing-enhanced .more-type-track { min-height:1.8em; }
-html.more-typing-enhanced .more-ink { display:inline; }
-html.more-typing-enhanced .more-caret {
+html.more-typing-enhanced [data-more-state="typing"] .more-ink { display:inline; }
+html.more-typing-enhanced [data-more-state="typing"] .more-caret {
   display:inline-block; width:2px; height:1em; margin-inline-start:2px;
   background:currentColor; vertical-align:-.12em;
 }
 html.more-typing-enhanced [data-more-state="typing"] .more-caret {
   animation:more-caret-blink 1s step-end infinite!important;
 }
-html.more-typing-enhanced [data-more-state="done"] .more-caret { visibility:hidden; }
 @keyframes more-caret-blink { 0%,100% { opacity:1; } 50% { opacity:0; } }
 @media (prefers-reduced-motion:reduce) {
-  html.more-typing-enhanced .more-source {
+  html.more-typing-enhanced [data-more-state="typing"] .more-source {
     position:static; width:auto; height:auto; margin:0; clip:auto;
     overflow:visible; white-space:normal;
   }
-  html.more-typing-enhanced .more-ink,html.more-typing-enhanced .more-caret { display:none; }
+  html.more-typing-enhanced [data-more-state="typing"] .more-ink,
+  html.more-typing-enhanced [data-more-state="typing"] .more-caret { display:none; }
 }
 
 /* Shared sentence and original editor-like select → strike → highlight. */

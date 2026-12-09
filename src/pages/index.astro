@@ -65,6 +65,7 @@ while (rest) {
       <ol class="steps">{c.why.steps.map((s: any) => <li class="step"><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>
     </div>
     <p class="promise"><span class="experience-outcome-lead">{c.why.promiseLead}</span><span class="experience-outcome-result">{c.why.promiseResult}</span></p>
+    {c.why.testimonials.length > 0 && <div class="testimonials">{c.why.testimonials.map((t: any) => <figure><blockquote>{t.quote}</blockquote><figcaption>{t.name}، {t.role}</figcaption></figure>)}</div>}
   </div></section>
   <section id="faq" aria-labelledby="faq-title"><div class="wrap faq-grid">
     <div class="faq-heading"><p class="eyebrow">{c.faq.eyebrow}</p><h2 id="faq-title">{c.faq.title}</h2></div>

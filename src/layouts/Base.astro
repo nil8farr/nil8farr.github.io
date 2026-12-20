@@ -10,6 +10,7 @@ import '../styles/site.css';
 import vazirmatn400 from '@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2?url';
 import vazirmatn800 from '@fontsource/vazirmatn/files/vazirmatn-arabic-800-normal.woff2?url';
 import { getCollection } from 'astro:content';
+import { frontmatter as site } from '../copy/home.md';
 
 interface Props {
   title: string;
@@ -42,6 +43,7 @@ const navItems = header.nav
 const newTab = { target: '_blank', rel: 'noopener noreferrer', 'aria-describedby': 'new-tab-note' };
 const external = (href: string) => (href.startsWith('http') ? newTab : {});
 const canonical = new URL(Astro.url.pathname, Astro.site);
+const shareImage = site.seo.image ? new URL(site.seo.image, Astro.site) : undefined;
 ---
 <!doctype html>
 <html lang="fa" dir="rtl">
@@ -58,6 +60,8 @@ const canonical = new URL(Astro.url.pathname, Astro.site);
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:locale" content="fa_IR">
+  {shareImage && <meta property="og:image" content={shareImage}>}
+  {shareImage && site.seo.imageAlt && <meta property="og:image:alt" content={site.seo.imageAlt}>}
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#FCFCFD">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">

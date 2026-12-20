@@ -174,7 +174,7 @@ html.js .scrim.is-in .confirm { animation: pop .34s cubic-bezier(.34, 1.7, .5, 1
 .service-node { background: var(--second); color: var(--surface); transition: background .3s ease, color .3s ease, box-shadow .3s ease; }
 .service-node > * { grid-area: 1 / 1; }
 .service-node .n { display: none; }
-.service-node .check { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.service-node .check { width: 20px; height: 20px; fill: none; stroke: currentColor; stroke-width: 2.6; stroke-linecap: round; stroke-linejoin: round; transition: transform .3s cubic-bezier(.23, 1, .32, 1); }
 .service-step:not(:last-child)::after { content: ""; position: absolute; right: 23px; top: 65px; bottom: -24px; width: 1px; background: var(--second); transform-origin: top; transition: transform .5s ease-in-out; }
 html.js .service-step.step-pending:not(.is-done):not(.step-final)::after { transform: scaleY(0); }
 html.js .service-step.step-pending:not(.is-done):not(.step-final) .service-node { background: var(--surface); color: var(--muted); box-shadow: inset 0 0 0 2px var(--line); }
@@ -190,7 +190,7 @@ html.js .service-step.step-pending.is-active:not(.is-done):not(.step-final) .ser
 html.js .update.is-ready:not(.is-updated)::after { transform: scaleX(0); }
 html.js .update.is-ready:not(.is-updated) .i-refresh { visibility: visible; }
 html.js .update.is-ready:not(.is-updated) .i-check { visibility: hidden; transform: scale(.5); }
-.update-icon .i-check { transition: transform .3s cubic-bezier(.3, 1.6, .5, 1); }
+.update-icon .i-check { transition: transform .3s cubic-bezier(.23, 1, .32, 1); }
 html.js .update.is-updating:not(.is-updated) .i-refresh { animation: spin .75s cubic-bezier(.4, 0, .2, 1); }
 html.js .update.is-updating:not(.is-updated)::after { animation: line-fill .75s cubic-bezier(.4, 0, .2, 1) forwards; }
 @keyframes scroll-in { from { opacity: .9; transform: translateY(12px); } to { opacity: 1; transform: none; } }
@@ -225,11 +225,18 @@ html.js .update.is-updating:not(.is-updated)::after { animation: line-fill .75s 
     .menu-btn::before { box-shadow: 0 -6px 0 ButtonText, 0 6px 0 ButtonText; }
     .menu-btn[aria-expanded="true"]::before { box-shadow: none; }
   }
-  html:not(.js) .site-header { position: static; }
-  html:not(.js) .site-header .site-nav { display: flex; }
-  html:not(.js) .menu-btn { display: none; }
+  .site-header:not(.menu-ready) { position: static; }
+  .site-header:not(.menu-ready) .site-nav { display: flex; }
+  .site-header:not(.menu-ready) .menu-btn { display: none; }
   .site-nav { display: none; width: 100%; flex-direction: column; align-items: stretch; gap: 4px; padding-top: 12px; order: 4; }
-  .site-nav.open { display: flex; }
+  .site-header.menu-ready .site-nav.open {
+    display: flex;
+    max-height: max(0px, calc(100vh - var(--menu-chrome, 140px)));
+    max-height: max(0px, calc(100dvh - var(--menu-chrome, 140px)));
+    overflow: auto;
+    overscroll-behavior-y: contain;
+  }
+  .site-header.menu-ready .site-nav.open a:focus-visible { outline-offset: -3px; }
   .site-nav a:not(.btn) { min-height: 44px; padding: 10px 4px; border-bottom: 1px solid var(--line); }
   .site-nav .social { justify-content: flex-start; }
   .site-nav .btn { display: none; }
@@ -274,7 +281,7 @@ html.js .update.is-updating:not(.is-updated)::after { animation: line-fill .75s 
   .mobile-sticky { position: fixed; inset: auto 0 0; z-index: 10; min-height: var(--sticky-height); display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 12px 16px calc(12px + env(safe-area-inset-bottom)); background: var(--bg); border-top: 1px solid var(--line); font-size: 14px; }
 }
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+  *, *::before, *::after { animation: none !important; transition-property: opacity, color, background-color, border-color !important; scroll-behavior: auto !important; }
   .alerts > li, .proof-stories li, .confirm { opacity: 1 !important; transform: none !important; }
   .core-strike::after, .service-step::after, .update::after { transform: none !important; }
   .bridge mark { background-size: 100% 100% !important; }

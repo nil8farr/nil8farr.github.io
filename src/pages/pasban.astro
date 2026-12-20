@@ -1,0 +1,176 @@
+---
+// صفحهٔ پاسبان. متن‌ها در src/copy/pasban.md هستند؛ سربرگ، منو و لینک‌های رزرو و تلگرام از src/copy/home.md.
+import Base from '../layouts/Base.astro';
+import '../styles/pasban.css';
+import { frontmatter as c } from '../copy/home.md';
+import { frontmatter as p } from '../copy/pasban.md';
+
+const ext = { target: '_blank', rel: 'noopener noreferrer', 'aria-describedby': 'new-tab-note' };
+
+// «`…`» با قلم کد و کلمه‌های لاتین (مثل Claude Code) جدا از متن فارسی نمایش داده می‌شوند.
+type Part = { kind: 'text' | 'code' | 'latin'; value: string };
+const rich = (text: string): Part[] =>
+  text.split('`').flatMap((chunk, i): Part[] =>
+    i % 2
+      ? [{ kind: 'code', value: chunk }]
+      : chunk
+          .split(/([A-Za-z][A-Za-z0-9.\-]*(?: [A-Za-z][A-Za-z0-9.\-]*)*)/)
+          .filter(Boolean)
+          .map((value) => ({ kind: /^[A-Za-z]/.test(value) ? 'latin' : 'text', value })),
+  );
+const faCount = (n: number) => n.toLocaleString('fa-IR') + p.skills.countSuffix;
+const copyAttrs = { 'data-done': p.copy.done, 'data-failed': p.copy.failed };
+---
+<Base title={p.seo.title} description={p.seo.description} header={c.header} bookingHref={c.links.booking} linkedinHref={c.links.linkedin} footer={c.footer}>
+  <section class="pb-hero" aria-labelledby="pb-title"><div class="wrap"><div class="pb">
+    <h1 id="pb-title">{p.hero.title}</h1>
+    <p class="pb-lead">{rich(p.hero.lead).map((x) => x.kind === 'latin' ? <bdi>{x.value}</bdi> : x.value)}</p>
+    <a class="btn ghost" href={p.links.github} {...ext}>{p.hero.button}</a>
+  </div></div></section>
+
+  <section class="pb-sec" aria-labelledby="pb-ex-title"><div class="wrap"><div class="pb">
+    <h2 id="pb-ex-title">{p.examples.title}</h2>
+    <ul class="pb-ex">
+      {p.examples.items.map((x: any) => <li><s><span class="pb-sr">قبل: </span>{x.before}</s><b><span class="pb-sr">بعد: </span>{x.after}</b><small>{x.why}</small></li>)}
+    </ul>
+  </div></div></section>
+
+  <section class="pb-sec" aria-labelledby="pb-need-title"><div class="wrap"><div class="pb">
+    <h2 id="pb-need-title">{p.needs.title}</h2>
+    <ul class="pb-check">
+      {p.needs.items.map((item: any) => (
+        <li>
+          <span><b>{item.lead}</b> {rich(item.text).map((x) => x.kind === 'code' ? <span class="pb-code">{x.value}</span> : x.kind === 'latin' ? <bdi>{x.value}</bdi> : x.value)}</span>
+          {item.example && <div class="pb-field pb-field-fa"><code>{item.example}</code><button type="button" class="pb-copy" {...copyAttrs} data-copy={item.example} aria-label={item.exampleCopyLabel}>{p.copy.button}</button></div>}
+        </li>
+      ))}
+    </ul>
+  </div></div></section>
+
+  <section class="pb-sec" id="start" aria-labelledby="pb-start-title"><div class="wrap"><div class="pb">
+    <h2 id="pb-start-title">{p.start.title}</h2>
+    <ol class="pb-steps">
+      <li><div><h3>{p.start.install.title}</h3>
+        <div class="pb-mtabs" role="tablist" aria-label={p.start.install.tabsLabel}>
+          {p.start.install.methods.map((m: any, i: number) => (
+            <button type="button" role="tab" class="pb-mtab" id={`pb-method-${i}`} aria-controls={`pb-method-panel-${i}`} aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? undefined : '-1'}>
+              {rich(m.label).map((x) => x.kind === 'latin' ? <bdi>{x.value}</bdi> : x.value)}
+            </button>
+          ))}
+        </div>
+        {p.start.install.methods.map((m: any, i: number) => (
+          <div class="pb-mpanel" id={`pb-method-panel-${i}`} role="tabpanel" aria-labelledby={`pb-method-${i}`}>
+            {m.commands?.map((cmd: any) => <div class="pb-field"><code>{cmd.text}</code><button type="button" class="pb-copy" {...copyAttrs} data-copy={cmd.text} aria-label={cmd.copyLabel}>{p.copy.button}</button></div>)}
+            {m.text && <p>{rich(m.text).map((x) => x.kind === 'latin' ? <bdi>{x.value}</bdi> : x.value)}</p>}
+            {m.note && <p class="pb-small">{rich(m.note).map((x) => x.kind === 'code' ? <span class="pb-code">{x.value}</span> : x.kind === 'latin' ? <bdi>{x.value}</bdi> : x.value)}</p>}
+          </div>
+        ))}
+        <p class="pb-small">{p.start.install.note}</p>
+      </div></li>
+      <li><div><h3>{p.start.decisions.title}</h3><p>{rich(p.start.decisions.text).map((x) => x.kind === 'code' ? <span class="pb-code">{x.value}</span> : x.kind === 'latin' ? <bdi>{x.value}</bdi> : x.value)}</p></div></li>
+      <li><div><h3>{p.start.first.title}</h3><div class="pb-field pb-field-fa"><code>{p.start.first.prompt}</code><button type="button" class="pb-copy" {...copyAttrs} data-copy={p.start.first.prompt} aria-label={p.start.first.copyLabel}>{p.copy.button}</button></div></div></li>
+    </ol>
+  </div></div></section>
+
+  <section class="pb-sec" aria-labelledby="pb-paid-title"><div class="wrap"><div class="pb">
+    <h2 id="pb-paid-title">{p.paid.title}</h2>
+    <p>{p.paid.text}</p>
+    <table class="pb-table">
+      <thead><tr><th scope="col"><span class="pb-sr">{p.paid.topicLabel}</span></th><th scope="col">{p.paid.freeLabel}</th><th scope="col">{p.paid.paidLabel}</th></tr></thead>
+      <tbody>
+        {p.paid.rows.map((r: any) => (
+          <tr>
+            <th scope="row">{rich(r.topic).map((x) => x.kind === 'code' ? <span class="pb-code">{x.value}</span> : x.value)}</th>
+            <td class="free" data-label={p.paid.freeLabel}>{r.free}</td>
+            <td class="paid" data-label={p.paid.paidLabel}>{r.paid}</td>
+          </tr>
+        ))}
+      </tbody>
+    </table>
+    <div class="pb-actions"><a class="btn" href={c.links.booking} {...ext}>{p.paid.button}</a>{c.links.telegram && <span class="pb-alt">{p.paid.altStart}<a href={c.links.telegram} {...ext}>{p.paid.altLink}</a></span>}</div>
+  </div></div></section>
+
+  <section class="pb-sec pb-end" aria-label={p.skills.summary}><div class="wrap"><div class="pb">
+    <details class="pb-all"><summary>{p.skills.summary} <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg></summary>
+      {p.skills.groups.map((g: any) => (
+        <div class="pb-group">
+          <div class="pb-group-head"><h3>{g.name}</h3><span class="pb-count">{faCount(g.items.length)}</span></div>
+          <p class="pb-group-desc">{g.desc}</p>
+          <ul class="pb-skills">
+            {g.items.map((s: any) => (
+              <li>
+                <div class="pb-skill-head"><b>{s.name}</b>{s.invoke ? <span class="pb-invoke"><span class="pb-sr">{p.skills.invokeLabel}</span><span class="pb-code">{s.invoke}</span></span> : <span class="pb-invoke">{p.skills.auto}</span>}</div>
+                <span class="pb-id">{s.id}</span>
+                <p>{rich(s.desc).map((x) => x.kind === 'code' ? <span class="pb-code">{x.value}</span> : x.value)}</p>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </details>
+  </div></div></section>
+
+  <span class="pb-sr" aria-live="polite" data-copy-status data-failed-status={p.copy.failedStatus}></span>
+  <p slot="footer-note" class="pb-license">{p.footerNote}</p>
+</Base>
+
+<script>
+  // روش‌های نصب: زبانه‌های کوچک با کیبورد هم کار می‌کنند (چپ و راست، Home و End).
+  (() => {
+    const tablist = document.querySelector<HTMLElement>('.pb-mtabs');
+    if (!tablist) return;
+    const tabs = [...tablist.querySelectorAll<HTMLElement>('[role="tab"]')];
+    const panels = tabs.map((tab) => document.getElementById(tab.getAttribute('aria-controls') ?? '')!);
+    document.documentElement.classList.add('pb-mtabs-ready');
+    const select = (index: number, focus: boolean) => {
+      tabs.forEach((tab, i) => {
+        const on = i === index;
+        tab.setAttribute('aria-selected', String(on));
+        tab.tabIndex = on ? 0 : -1;
+        panels[i].hidden = !on;
+      });
+      if (focus) tabs[index].focus();
+    };
+    tabs.forEach((tab, i) => tab.addEventListener('click', () => select(i, false)));
+    tablist.addEventListener('keydown', (event) => {
+      const i = tabs.indexOf(document.activeElement as HTMLElement);
+      if (i < 0) return;
+      const rtl = getComputedStyle(tablist).direction === 'rtl';
+      const step = ({ ArrowLeft: rtl ? 1 : -1, ArrowRight: rtl ? -1 : 1 } as Record<string, number>)[event.key];
+      const target = step ? (i + step + tabs.length) % tabs.length : event.key === 'Home' ? 0 : event.key === 'End' ? tabs.length - 1 : -1;
+      if (target < 0) return;
+      event.preventDefault();
+      select(target, true);
+    });
+    select(0, false);
+  })();
+
+  // دکمهٔ کپی: متن را کپی می‌کند و چند لحظه «کپی شد» نشان می‌دهد. اگر مرورگر اجازه نداد، متن انتخاب می‌شود.
+  (() => {
+    const status = document.querySelector<HTMLElement>('[data-copy-status]');
+    document.querySelectorAll<HTMLButtonElement>('.pb-copy').forEach((button) => {
+      const label = button.textContent ?? '';
+      let timer = 0;
+      button.addEventListener('click', async () => {
+        let copied = true;
+        try {
+          await navigator.clipboard.writeText(button.dataset.copy ?? '');
+        } catch {
+          copied = false;
+          const code = button.parentElement?.querySelector('code');
+          const selection = getSelection();
+          if (code && selection) {
+            const range = document.createRange();
+            range.selectNodeContents(code);
+            selection.removeAllRanges();
+            selection.addRange(range);
+          }
+        }
+        button.textContent = (copied ? button.dataset.done : button.dataset.failed) ?? label;
+        if (status) status.textContent = copied ? `${button.dataset.done ?? ''}.` : status.dataset.failedStatus ?? '';
+        clearTimeout(timer);
+        timer = window.setTimeout(() => { button.textContent = label; }, 1600);
+      });
+    });
+  })();
+</script>

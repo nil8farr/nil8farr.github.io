@@ -2,7 +2,8 @@
 import Base from '../layouts/Base.astro';
 import { frontmatter as c } from '../copy/home.md';
 
-const ext = { target: '_blank', rel: 'noopener noreferrer' };
+// لینک‌هایی که در پنجرهٔ تازه باز می‌شوند، این را به صفحه‌خوان هم می‌گویند.
+const ext = { target: '_blank', rel: 'noopener noreferrer', 'aria-describedby': 'new-tab-note' };
 const titlePhrase = c.why.titleKeepTogether;
 const titlePhraseIndex = titlePhrase ? c.why.title.indexOf(titlePhrase) : -1;
 const introParts: { text: string; em: boolean }[] = [];
@@ -15,53 +16,65 @@ while (rest) {
   introParts.push({ text: e, em: true });
   rest = rest.slice(i + e.length);
 }
+// جملهٔ محوری در نوار تیره: «مشکل نوشتن» خط می‌خورد و «مشکل سیستم» پررنگ می‌شود.
+const [coreBefore, coreAfter] = c.problem.coreStart.split(c.problem.coreStrike);
+const [affirmBefore, affirmAfter] = c.problem.coreEnd.split(c.problem.coreMark);
+const ready = c.services.ready;
+const status = c.services.statusLabels;
 ---
 <Base title={c.seo.title} description={c.seo.description} header={c.header} bookingHref={c.links.booking} linkedinHref={c.links.linkedin} footer={c.footer}>
-  <div class="splash" id="splash" aria-hidden="true">
-    <div class="splash-card">
-      <div class="update-bar">
-        <span class="label">{c.hero.barLabel}</span>
-        <span>{c.hero.barContext}</span>
-        <span class="dots"><i></i><i></i><i></i></span>
-      </div>
-      <div class="splash-progress"><i></i></div>
-    </div>
-    <p class="splash-name">{c.header.name}</p>
-  </div>
   <section class="hero" id="hero" aria-labelledby="hero-title"><div class="wrap">
-    <div class="update">
+    <div id="stage"><div class="update hero-signal">
       <div class="update-body"><span class="update-icon" aria-hidden="true"><svg class="i-refresh" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a9 9 0 1 1-2.64-6.36"/><path d="M21 4v5h-5"/></svg><svg class="i-check" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></span><div class="hero-body">
-        <h1 id="hero-title">{c.hero.line1}<span class="l2">{c.hero.line2Start}<b class="squiggle">{c.hero.line2End}</b></span></h1>
+        <h1 id="hero-title"><span class="hero-mainline">{c.hero.line1}</span><span class="l2">{c.hero.line2Start}<b class="squiggle">{c.hero.line2End}</b></span></h1>
         <div class="update-actions"><a class="btn hero-btn" href="#services">{c.hero.button}</a></div>
       </div></div>
-    </div>
+    </div></div>
     <div class="intro">{c.hero.photo && <img src={c.hero.photo} alt="" width="64" height="64" />}<p>{introParts.map((p) => p.em ? <strong>{p.text}</strong> : p.text)}</p></div>
   </div></section>
-  <section class="problem problem-restored-static problem-icon-steps problem-edge-steps" id="problem" aria-labelledby="problem-title"><div class="wrap">
-    <h2 id="problem-title">{c.problem.title}</h2><div class="two-col">
-      <div class="two-story">{c.problem.story.map((line: string) => <p>{line}</p>)}</div>
-      <div class="two-alerts"><p class="two-lead">{c.problem.alertsTitle}</p><ul class="alerts symptoms">{c.problem.symptoms.map((s: string, i: number) => <li>
-        <span aria-hidden="true" class="symptom-state-edge"></span><span aria-hidden="true" class="symptom-state-icon">
-          <svg aria-hidden="true" fill="none" focusable="false" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8" viewBox="0 0 24 24">
-            {i === 0 && <><path d="m15 3 6 6a2 2 0 0 1 0 2.8L13 20" /><path d="M3 3h6l8 8a2 2 0 0 1 0 2.8L10.8 20a2 2 0 0 1-2.8 0l-6-6V4a1 1 0 0 1 1-1Z" /><circle cx="6.5" cy="7.5" fill="currentColor" r=".7" stroke="none" /></>}
-            {i === 1 && <path d="M4 7h15m-4-4 4 4-4 4M20 17H5m4-4-4 4 4 4" />}
-            {i === 2 && <><path d="M5 4h7M5 4v16h14v-7" stroke-dasharray="3 3" /><path d="M8 9h4M8 13h3M8 17h6M16 3l5 5m0-5-5 5" /></>}
-          </svg>
-        </span><span class="symptom-state-copy">{s}</span>
-      </li>)}<li class="more" data-more-state="waiting"><span class="more-type-track"><span class="more-source">{c.problem.alertsMore}</span><span aria-hidden="true" class="more-ink"></span><span aria-hidden="true" class="more-caret"></span></span></li></ul></div>
-    </div>
-  </div></section>
-  <div class="bridge bridge-direction bridge-option-a" data-bridge-state="waiting"><div class="bridge-wrap"><p class="bridge-statement"><span class="l1">{c.problem.coreStart.split(c.problem.coreStrike)[0]}<span class="bridge-diagnosis"><span class="strike core-strike">{c.problem.coreStrike}</span>{c.problem.coreStart.split(c.problem.coreStrike)[1]}</span></span><span class="l2">{c.problem.coreEnd.split(c.problem.coreMark)[0]}<mark>{c.problem.coreMark}</mark>{c.problem.coreEnd.split(c.problem.coreMark)[1]}</span></p></div></div>
-  <section id="services" aria-labelledby="services-title"><div class="wrap">
-    <h2 id="services-title">{c.services.title}</h2><p class="lead">{c.services.lead}</p>
-    <ol class="services-list">{c.services.items.map((item: any, i: number) => (
-      <li class="service-step"><span class="service-node" aria-hidden="true"><span class="n">{(i + 1).toLocaleString('fa-IR')}</span><svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5" /></svg></span>
-        <article class="service-card"><div class="service-summary"><span class="step-label">{c.services.stepLabels[i]}</span><h3>{item.title}</h3>{item.en && <bdi class="en" lang="en">{item.en}</bdi>}<p>{item.tagline}</p></div><ul>{item.includes.map((line: string) => <li>{line}</li>)}</ul></article>
+
+  <section id="problem" class="problem pp-problem" aria-labelledby="problem-title"><div class="wrap" id="problem-stage"><div class="pp-layout pp-rail">
+    <h2 id="problem-title">{c.problem.title}</h2>
+    <ol class="pp-stages" role="list">
+      {c.problem.story.map((line: string) => <li><span class="pp-node" aria-hidden="true"></span><p>{line}</p></li>)}
+      <li><div class="pp-stage-head"><span class="pp-node" aria-hidden="true"></span><h3 class="pp-lead">{c.problem.alertsTitle}</h3></div>
+        <ul class="pp-symptoms" role="list">{c.problem.symptoms.map((s: string) => <li><span class="pp-mark" aria-hidden="true"></span><span>{s}</span></li>)}</ul><p class="pp-more">{c.problem.alertsMore}</p>
       </li>
-    ))}</ol>
-    <div class="services-booking"><a class="btn" href={c.links.booking} {...ext}>{c.services.button}</a>{c.links.telegram && <p class="fallback">{c.services.fallbackStart}<a href={c.links.telegram} {...ext}>{c.cta.fallbackLink}</a></p>}</div>
+    </ol>
+  </div></div></section>
+
+  <div class="thesis-band" id="thesis-band"><div class="wrap" id="thesis-stage"><p class="tb-layout tb-statement">
+    <span class="tb-contrast">{coreBefore}<span class="tb-rejected"><s>{c.problem.coreStrike}</s>{coreAfter}</span></span>
+    <span class="tb-affirmed">{affirmBefore}<strong>{c.problem.coreMark}</strong>{affirmAfter}</span>
+  </p></div></div>
+
+  <section aria-labelledby="services-title" class="services-original" id="services"><div class="wrap">
+    <h2 id="services-title">{c.services.title}</h2><p class="lead">{c.services.lead}</p>
+    <!-- نوار پیشرفت: هر قدم با اسکرول از «در انتظار» به «در حال انجام» و بعد «انجام شد» می‌رود. -->
+    <ol class="progress">
+      {c.services.items.map((item: any, i: number) => (
+        <li class="p-step" data-service-state="done">
+          <span aria-hidden="true" class="node"><span class="n">{(i + 1).toLocaleString('fa-IR')}</span><svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+          <div class="card">
+            <div class="card-head"><h3>{item.title}{item.en && ' '}{item.en && <span class="en"><bdi dir="ltr" lang="en">{item.en}</bdi></span>}</h3>
+              <span aria-hidden="true" class="status"><span class="s-pending">{status.pending}</span><span class="s-active">{status.active}</span><span class="s-done">{status.done}</span></span>
+            </div>
+            <div class="card-more"><div><p class="tag">{item.tagline}</p><div class="out"><ul>{item.includes.map((line: string) => <li>{line}</li>)}</ul></div></div></div>
+          </div>
+        </li>
+      ))}
+      <li class="p-step p-final" data-service-state="done">
+        <span aria-hidden="true" class="node"><svg class="check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"></path></svg></span>
+        <div class="ready-callback">
+          <p class="rc-line">{ready.lineStart}<span class="rc-mark">{ready.mark}</span>{ready.lineEnd}</p>
+          <p class="rc-sub">{ready.sub}</p>
+          <div class="rc-actions"><a class="btn" href={c.links.booking} {...ext}>{c.services.button}</a>{c.links.telegram && <p class="rc-alt">{ready.altStart}<a href={c.links.telegram} {...ext}>{ready.altLink}</a></p>}</div>
+        </div>
+      </li>
+    </ol>
   </div></section>
-  <section id="why" class:list={['experience-editorial', { 'experience-no-photo': !c.why.photo }]} data-photo-state="waiting" aria-labelledby="why-title"><div class="wrap">
+
+  <section id="why" class:list={['experience-editorial', { 'experience-no-photo': !c.why.photo }]} aria-labelledby="why-title"><div class="wrap">
     <div class="experience-heading"><h2 id="why-title">{titlePhraseIndex >= 0 ? <>{c.why.title.slice(0, titlePhraseIndex)}<span class="experience-keep-together">{titlePhrase}</span>{c.why.title.slice(titlePhraseIndex + titlePhrase.length)}</> : c.why.title}</h2><dl class="stats">{c.why.stats.map((s: any) => <div><dt>{s.value}</dt><dd>{s.label}</dd></div>)}</dl></div>
     <div class="experience-spread">{c.why.photo && <div class="experience-photo-slot"><figure class="experience-portrait"><img class="why-photo" src={c.why.photo} alt={c.why.photoAlt} width="720" height="900" loading="lazy" decoding="async" /></figure></div>}
       <ol class="steps">{c.why.steps.map((s: any) => <li class="step"><div><h3>{s.title}</h3><p>{s.text}</p></div></li>)}</ol>
@@ -69,172 +82,116 @@ while (rest) {
     <p class="promise"><span class="experience-outcome-lead">{c.why.promiseLead}</span><span class="experience-outcome-result">{c.why.promiseResult}</span></p>
     {c.why.testimonials.length > 0 && <div class="testimonials">{c.why.testimonials.map((t: any) => <figure><blockquote>{t.quote}</blockquote><figcaption>{t.name}، {t.role}</figcaption></figure>)}</div>}
   </div></section>
-  <section id="faq" aria-labelledby="faq-title"><div class="wrap faq-grid">
-    <div class="faq-heading"><p class="eyebrow">{c.faq.eyebrow}</p><h2 id="faq-title">{c.faq.title}</h2></div>
-    <div class="faq-list">{c.faq.items.map((item: any, i: number) => <details open={i === 0}><summary>{item.question}</summary><p>{item.answer}</p></details>)}</div>
-  </div></section>
+
   <section class="cta" id="contact" aria-labelledby="cta-title"><div class="wrap"><div class="scrim">
     <div class="confirm"><h2 id="cta-title">{c.cta.title}</h2><p>{c.cta.text}</p><div class="actions"><a class="btn" href={c.links.booking} {...ext}>{c.cta.primary}</a>{c.links.newsletter && <a class="btn ghost" href={c.links.newsletter} {...ext}>{c.cta.secondary}</a>}</div></div>
-    {c.cta.contact.length > 0 && <ul class="contact">{c.cta.contact.map((x: any) => <li><a href={x.href} {...ext}><span aria-hidden="true">{x.icon === 'email' ? '✉' : x.icon === 'telegram' ? '↗' : 'in'}</span><bdi>{x.label}</bdi></a></li>)}</ul>}
+    {c.cta.contact.length > 0 && <ul class="contact">{c.cta.contact.map((x: any) => <li><a href={x.href} {...(x.href.startsWith('http') ? ext : {})}>
+      {x.icon === 'email' && <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 7 8.5 6 8.5-6"/></svg>}
+      {x.icon === 'telegram' && <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M21 4 3 11.2l6.6 2.3L12 20l3.2-4.4L20 19z"/><path d="M9.6 13.5 21 4"/></svg>}
+      {x.icon === 'linkedin' && <svg aria-hidden="true" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="M8 10.5V16M8 7.8v.01M12 16v-3.3a2 2 0 0 1 4 0V16M12 10.5V16"/></svg>}
+      <bdi>{x.label}</bdi></a></li>)}</ul>}
   </div></div></section>
+
   <aside class="mobile-sticky" aria-label={c.header.button}><span>{c.sticky.prompt}</span><a class="btn" href={c.links.booking} {...ext}>{c.header.button}</a></aside>
+
+  {c.footerPasban && <p slot="footer-note" class="footer-note"><a href={c.footerPasban.href}>{c.footerPasban.label}</a></p>}
 </Base>
 
 <script>
-  import { initHomeSections } from '../home-sections.js';
-  // صفحهٔ شروع: نوار به‌روزرسانی پر می‌شود و کنار می‌رود. با کلیک یا Esc زودتر کنار می‌رود.
-  const SPLASH_TIME = 1800; // میلی‌ثانیه تا شروع کنار رفتن
-  const SPLASH_FADE = 400;
-  const rootEl = document.documentElement;
-  if (rootEl.classList.contains('splash-on')) {
-    try { sessionStorage.setItem('splashSeen', '1'); } catch (e) {}
-    let closed = false;
-    const closeSplash = () => {
-      if (closed) return;
-      closed = true;
-      rootEl.classList.add('splash-out');
-      window.setTimeout(() => rootEl.classList.remove('splash-on', 'splash-out'), SPLASH_FADE);
-    };
-    window.setTimeout(closeSplash, SPLASH_TIME);
-    document.getElementById('splash')?.addEventListener('click', closeSplash);
-    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeSplash(); });
-  }
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)');
 
-  try {
-    initHomeSections();
-  } catch {
-    rootEl.classList.remove('symptom-icons-enhanced', 'more-typing-enhanced', 'bridge-motion-enabled', 'experience-photo-enabled');
-  }
-
-  const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const animate = !reduce && !location.hash && 'IntersectionObserver' in window;
-  const hero = document.querySelector('.update');
-  if (animate) hero?.classList.add('is-ready');
-  document.querySelector('.hero-btn')?.addEventListener('click', () => {
-    if (!animate || hero?.classList.contains('is-updating')) return;
-    hero?.classList.add('is-updating');
-    window.setTimeout(() => hero?.classList.add('is-updated'), 750);
-  });
-
-  if (animate) {
-    const armed = new Map<HTMLElement, () => void>();
-    const rescueTimers = new Map<HTMLElement, number>();
-    const observers: IntersectionObserver[] = [];
-    const finish = (element: HTMLElement) => {
-      element.classList.remove('motion-armed', 'motion-queued');
-      armed.delete(element);
-      window.clearTimeout(rescueTimers.get(element));
-      rescueTimers.delete(element);
-    };
-    const arm = (element: HTMLElement, final: () => void) => {
-      if (element.getBoundingClientRect().top < window.innerHeight) return false;
-      element.classList.add('motion-armed');
-      armed.set(element, final);
-      return true;
-    };
-    const enqueue = (element: HTMLElement) => {
-      finish(element);
-      element.classList.add('motion-queued');
-    };
-    const watch = (element: HTMLElement, bottom: string, start: () => void) => {
-      const observer = new IntersectionObserver((entries) => {
-        if (entries.some((entry) => entry.isIntersecting || entry.boundingClientRect.bottom < 0)) {
-          start();
-          observer.disconnect();
-        }
-      }, { rootMargin: '0px 0px ' + bottom + ' 0px' });
-      observers.push(observer);
-      observer.observe(element);
-    };
-
-
-    const scrim = document.querySelector<HTMLElement>('.scrim');
-    if (scrim && arm(scrim, () => {
-      finish(scrim);
-      scrim.classList.remove('dialog-pending');
-      scrim.classList.add('dialog-final');
-    })) {
-      scrim.classList.add('dialog-pending');
-      watch(scrim, '-40%', () => {
-        if (!armed.has(scrim)) return;
-        finish(scrim);
-        scrim.classList.add('is-in');
-      });
-    }
-
-
-    const steps = Array.from(document.querySelectorAll<HTMLElement>('.service-step'));
-    let target = -1;
-    let current = -1;
-    let running = false;
-    const activateNext = () => {
-      if (running || current >= target) return;
-      running = true;
-      const previous = steps[current];
-      current += 1;
-      const step = steps[current];
-      if (previous) {
-        previous.classList.add('is-done');
-        previous.classList.remove('is-active');
+  // بالای صفحه: آیکون «به‌روزرسانی» و خط موج‌دار زیر «به‌جز متن‌ها»، که یک بار کشیده می‌شود.
+  const animate = !reduce.matches && !location.hash && 'IntersectionObserver' in window;
+  if (animate) document.querySelector('.update')?.classList.add('is-ready');
+  const hero = document.querySelector<HTMLElement>('.hero');
+  const squiggle = hero?.querySelector('.squiggle');
+  if (hero && squiggle && !reduce.matches && 'IntersectionObserver' in window) {
+    const underline = new IntersectionObserver((entries) => {
+      if (entries.some((entry) => entry.isIntersecting)) {
+        if (!reduce.matches) hero.setAttribute('data-signal-entered', '');
+        underline.disconnect();
       }
-      window.setTimeout(() => {
-        if (!step.classList.contains('step-final')) step.classList.add('is-active');
-        finish(step);
-        window.setTimeout(() => {
-          if (current === steps.length - 1) {
-            step.classList.add('is-done');
-            step.classList.remove('is-active');
-          }
-          running = false;
-          activateNext();
-        }, 1300);
+    });
+    underline.observe(squiggle);
+  }
+
+  // قدم‌های کار: با اسکرول، هر قدم از «در انتظار» به «در حال انجام» و بعد «انجام شد» می‌رود.
+  // بین قدم‌ها ۱۳۰۰ میلی‌ثانیه فاصله است و نوار در ۵۰۰ میلی‌ثانیه پر می‌شود. متن قدم‌ها همیشه خواناست.
+  (() => {
+    const section = document.querySelector<HTMLElement>('#services.services-original');
+    if (!section) return;
+    const rows = [...section.querySelectorAll<HTMLElement>('.p-step')];
+    const timers = new Set<number>();
+    let current = -1;
+    let target = -1;
+    let busy = false;
+    let stopped = false;
+    let frame = 0;
+    let observer: IntersectionObserver | undefined;
+    const state = (row: HTMLElement, value: string) => {
+      row.dataset.serviceState = value;
+      row.classList.toggle('is-open', value !== 'pending');
+      row.classList.toggle('is-active', value !== 'pending');
+      row.classList.toggle('is-done', value === 'done');
+    };
+    const later = (fn: () => void, delay: number) => {
+      const id = window.setTimeout(() => { timers.delete(id); if (!stopped) fn(); }, delay);
+      timers.add(id);
+    };
+    const finish = (reason: string) => {
+      stopped = true;
+      timers.forEach((id) => clearTimeout(id));
+      timers.clear();
+      cancelAnimationFrame(frame);
+      observer?.disconnect();
+      rows.forEach((row) => state(row, 'done'));
+      document.documentElement.classList.remove('services-status-enhanced');
+      section.dataset.servicesReason = reason;
+      removeEventListener('scroll', schedule);
+      removeEventListener('resize', schedule);
+      reduce.removeEventListener('change', preference);
+    };
+    const advance = () => {
+      if (busy || stopped) return;
+      while (current + 1 < rows.length && rows[current + 1].dataset.serviceState === 'done') current++;
+      if (current >= target || current + 1 >= rows.length) return;
+      const previous = rows[current];
+      if (previous) state(previous, 'done');
+      const row = rows[++current];
+      busy = true;
+      later(() => {
+        if (row.dataset.serviceState !== 'done') state(row, row.classList.contains('p-final') ? 'done' : 'active');
+        later(() => { busy = false; advance(); }, 1300);
       }, previous ? 500 : 0);
     };
-    steps.forEach((step, index) => {
-      if (!arm(step, () => {
-        finish(step);
-        step.classList.remove('step-pending', 'is-active');
-        step.classList.add('step-final', 'is-done');
-      })) return;
-      step.classList.add('step-pending');
-      watch(step, '-35%', () => {
-        if (!armed.has(step)) return;
-        for (let i = 0; i <= index; i += 1) {
-          if (armed.has(steps[i])) enqueue(steps[i]);
+    function check() {
+      frame = 0;
+      if (stopped) return;
+      const headerBottom = document.querySelector('.site-header')?.getBoundingClientRect().bottom || 0;
+      rows.forEach((row, index) => {
+        const box = row.getBoundingClientRect();
+        if (box.bottom <= headerBottom) {
+          row.dataset.servicePassed = 'true';
+          state(row, 'done');
         }
-        target = Math.max(target, index);
-        activateNext();
+        if (box.top <= innerHeight * .65) target = Math.max(target, index);
       });
-    });
-
-
-    const rescueVisible = () => armed.forEach((final, element) => {
-      const rect = element.getBoundingClientRect();
-      if (rect.top < window.innerHeight && rect.bottom > 0 && !rescueTimers.has(element)) {
-        rescueTimers.set(element, window.setTimeout(final, 1000));
-      }
-    });
-    window.addEventListener('scroll', rescueVisible, { passive: true });
-    window.addEventListener('resize', rescueVisible);
-    window.addEventListener('hashchange', () => {
-      armed.forEach((final, element) => {
-        if (element.getBoundingClientRect().top < window.innerHeight) final();
-      });
-      document.querySelectorAll<HTMLElement>('.motion-queued').forEach((element) => {
-        if (element.getBoundingClientRect().top >= window.innerHeight) return;
-        finish(element);
-        if (element.matches('.alerts > li')) element.classList.add('alert-final');
-        if (element.matches('.service-step')) element.classList.add('step-final', 'is-done');
-        if (element.matches('.bridge')) {
-          element.classList.remove('core-pending');
-          element.classList.add('core-final');
-        }
-      });
-    });
-    rescueVisible();
-    window.addEventListener('pagehide', () => {
-      observers.forEach((observer) => observer.disconnect());
-      rescueTimers.forEach((timer) => window.clearTimeout(timer));
-    }, { once: true });
-  }
+      advance();
+    }
+    function schedule() { if (!stopped && !frame) frame = requestAnimationFrame(check); }
+    function preference() { if (reduce.matches) finish('reduced-motion'); }
+    if (reduce.matches || location.hash || !('IntersectionObserver' in window)) {
+      finish(reduce.matches ? 'reduced-motion' : 'static');
+      return;
+    }
+    rows.forEach((row) => state(row, 'pending'));
+    document.documentElement.classList.add('services-status-enhanced');
+    observer = new IntersectionObserver(schedule, { rootMargin: '0px 0px -35% 0px' });
+    rows.forEach((row) => observer?.observe(row));
+    addEventListener('scroll', schedule, { passive: true });
+    addEventListener('resize', schedule);
+    reduce.addEventListener('change', preference);
+    addEventListener('pagehide', () => finish('pagehide'), { once: true });
+    schedule();
+  })();
 </script>

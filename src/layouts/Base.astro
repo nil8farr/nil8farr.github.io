@@ -6,6 +6,9 @@ import '@fontsource/vazirmatn/500.css';
 import '@fontsource/vazirmatn/700.css';
 import '@fontsource/vazirmatn/800.css';
 import '../styles/global.css';
+import '../styles/site.css';
+import vazirmatn400 from '@fontsource/vazirmatn/files/vazirmatn-arabic-400-normal.woff2?url';
+import vazirmatn800 from '@fontsource/vazirmatn/files/vazirmatn-arabic-800-normal.woff2?url';
 import { getCollection } from 'astro:content';
 
 interface Props {
@@ -34,6 +37,11 @@ const isHome = Astro.url.pathname === '/' || Astro.url.pathname === '';
 const navItems = header.nav
   .filter((item) => item.href && !(item.href.startsWith('/notebook') && notes.length === 0))
   .map((item) => ({ ...item, href: item.href.startsWith('#') && !isHome ? '/' + item.href : item.href }));
+
+// لینک‌هایی که در پنجرهٔ تازه باز می‌شوند، این را به صفحه‌خوان هم می‌گویند.
+const newTab = { target: '_blank', rel: 'noopener noreferrer', 'aria-describedby': 'new-tab-note' };
+const external = (href: string) => (href.startsWith('http') ? newTab : {});
+const canonical = new URL(Astro.url.pathname, Astro.site);
 ---
 <!doctype html>
 <html lang="fa" dir="rtl">
@@ -44,34 +52,40 @@ const navItems = header.nav
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{title}</title>
   <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
   <meta property="og:type" content="website">
+  <meta property="og:url" content={canonical}>
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:locale" content="fa_IR">
-  <meta name="theme-color" content="#F6F6F3">
+  <meta name="twitter:card" content="summary">
+  <meta name="theme-color" content="#FCFCFD">
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- قلم متن فارسی زودتر بارگذاری می‌شود تا متن بالای صفحه بعد از رسیدن قلم جابه‌جا نشود. -->
+  <link rel="preload" href={vazirmatn400} as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href={vazirmatn800} as="font" type="font/woff2" crossorigin>
   <script is:inline src="/js/early.js"></script>
 </head>
 <body>
+  <span id="new-tab-note" hidden>در پنجرهٔ تازه باز می‌شود</span>
   <a class="skip-link" href="#main">رفتن به محتوای اصلی</a>
 
   <header class="site-header">
     <div class="wrap">
       <a class="brand" href="/">{header.name}<small>{header.tagline}</small></a>
       <div class="header-actions">
-        <a class="btn mobile-booking" href={bookingHref} target="_blank" rel="noopener noreferrer">{header.button}</a>
         <button class="menu-btn" type="button" aria-label={header.menu} aria-expanded="false" aria-controls="site-nav"
           data-open={header.menuClose} data-closed={header.menu}></button>
       </div>
       <nav class="site-nav" id="site-nav" aria-label="منوی اصلی">
-        {navItems.map((item) => <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) && item.href.startsWith('/') ? 'page' : undefined} {...(item.href.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{item.label}</a>)}
+        {navItems.map((item) => <a href={item.href} aria-current={Astro.url.pathname.startsWith(item.href) && item.href.startsWith('/') ? 'page' : undefined} {...external(item.href)}>{item.label}</a>)}
         {linkedinHref && (
-          <a class="social" href={linkedinHref} target="_blank" rel="noopener noreferrer" aria-label={header.linkedin}>
+          <a class="social" href={linkedinHref} {...newTab} aria-label={header.linkedin}>
             <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M20.45 20.45h-3.56v-5.57c0-1.33-.02-3.04-1.85-3.04-1.85 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.13 2.06 2.06 0 0 1 0 4.13ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.73v20.54C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.73V1.73C24 .77 23.2 0 22.22 0Z"/></svg>
             <span class="social-label">{header.linkedin}</span>
           </a>
         )}
-        <a class="btn" href={bookingHref} {...(bookingHref.startsWith('http') ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>{header.button}</a>
+        <a class="btn" href={bookingHref} {...external(bookingHref)}>{header.button}</a>
       </nav>
       <span class="header-tagline">{header.tagline}</span>
     </div>
@@ -82,34 +96,60 @@ const navItems = header.nav
   </main>
 
   <footer class="site-footer">
-    <div class="wrap">{footer}</div>
+    <div class="wrap"><slot name="footer-note" />{footer}</div>
   </footer>
 
   <script>
     const header = document.querySelector<HTMLElement>('.site-header');
-    const updateHeaderHeight = () => {
-      if (header) document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
-    };
-    updateHeaderHeight();
-    if (header && 'ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
-    const btn = document.querySelector<HTMLButtonElement>('.menu-btn');
+    const toggle = header?.querySelector<HTMLButtonElement>('.menu-btn');
     const nav = document.getElementById('site-nav');
-    if (btn && nav) {
-      const set = (open: boolean) => {
+
+    // ارتفاع سربرگ و فضای بالای منوی باز، تا منوی موبایل در صفحه جا شود.
+    const updateHeaderHeight = () => {
+      if (!header) return;
+      if (nav?.classList.contains('open')) {
+        const top = nav.getBoundingClientRect().top - header.getBoundingClientRect().top;
+        const bottom = parseFloat(getComputedStyle(header).paddingBlockEnd);
+        nav.style.setProperty('--menu-chrome', `${top + bottom}px`);
+      }
+      document.documentElement.style.setProperty('--header-height', `${header.getBoundingClientRect().height}px`);
+    };
+
+    if (header && toggle && nav) {
+      const setOpen = (open: boolean) => {
         nav.classList.toggle('open', open);
-        btn.setAttribute('aria-expanded', String(open));
-        btn.setAttribute('aria-label', open ? btn.dataset.open ?? '' : btn.dataset.closed ?? '');
+        toggle.setAttribute('aria-expanded', String(open));
+        toggle.setAttribute('aria-label', (open ? toggle.dataset.open : toggle.dataset.closed) ?? '');
         updateHeaderHeight();
       };
-      btn.addEventListener('click', () => set(!nav.classList.contains('open')));
-      nav.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => set(false)));
-      window.addEventListener('keydown', (event) => {
-        if (event.key === 'Escape' && nav.classList.contains('open')) {
-          const returnFocus = nav.contains(document.activeElement) || document.activeElement === btn;
-          set(false);
-          if (returnFocus) btn.focus();
-        }
+      toggle.addEventListener('click', () => setOpen(!nav.classList.contains('open')));
+      nav.querySelectorAll('a').forEach((link) => link.addEventListener('click', () => setOpen(false)));
+      addEventListener('keydown', (event) => {
+        if (event.key !== 'Escape' || !nav.classList.contains('open')) return;
+        const returnFocus = nav.contains(document.activeElement) || document.activeElement === toggle;
+        setOpen(false);
+        if (returnFocus) toggle.focus();
       });
+      header.classList.add('menu-ready');
+    }
+    updateHeaderHeight();
+    if (header && 'ResizeObserver' in window) new ResizeObserver(updateHeaderHeight).observe(header);
+    addEventListener('resize', updateHeaderHeight);
+
+    // زیر اسم بخشی از صفحهٔ خانه که خواننده در آن است، در منو خط می‌افتد.
+    const links = [...document.querySelectorAll<HTMLAnchorElement>('.site-nav a[href^="#"]')];
+    const sections = links.map((a) => document.querySelector<HTMLElement>(a.getAttribute('href') ?? '')).filter((s): s is HTMLElement => !!s);
+    if (sections.length && 'IntersectionObserver' in window) {
+      const visible = new Set<Element>();
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach((e) => (e.isIntersecting ? visible.add(e.target) : visible.delete(e.target)));
+        const current = sections.find((s) => visible.has(s));
+        links.forEach((a) => {
+          if (current && a.getAttribute('href') === '#' + current.id) a.setAttribute('aria-current', 'location');
+          else a.removeAttribute('aria-current');
+        });
+      }, { rootMargin: '-45% 0px -50% 0px' });
+      sections.forEach((s) => observer.observe(s));
     }
   </script>
 </body>

@@ -6,9 +6,10 @@
 
 - سایت مشاورهٔ نیلوفر حقیقت، مشاور مستقل یوایکس رایتینگ و سیستم‌های ارتباطی محصول. فارسی و راست‌به‌چپ.
 - **نسخهٔ منتشرشده:**
-  - صفحهٔ اصلی: https://nil8farr.github.io/
-  - صفحهٔ پاسبان: https://nil8farr.github.io/pasban/
-  - دفترچه: https://nil8farr.github.io/notebook/ (هنوز نوشتهٔ منتشرشده ندارد و در منو پنهان است)
+  - صفحهٔ اصلی: https://www.nil8far.ir/
+  - صفحهٔ پاسبان: https://www.nil8far.ir/pasban/
+  - دفترچه: https://www.nil8far.ir/notebook/ (هنوز نوشتهٔ منتشرشده ندارد و در منو پنهان است)
+  - آدرس قبلی `nil8farr.github.io` و شکل بی www (`nil8far.ir`) خودکار به `https://www.nil8far.ir/` منتقل می‌شوند. DNS دامنه در ابرآروان (بستهٔ پایهٔ رایگان) تنظیم شده و گواهی HTTPS از طرف GitHub Pages (Let's Encrypt) خودکار تمدید می‌شود.
 - **مخزن:** <https://github.com/nil8farr/nil8farr.github.io>. شاخهٔ `main` همان چیزی است که روی سایت است.
 - **پاسبان** (اسکیل‌های رایگان یوایکس رایتینگ فارسی و غلط‌یاب): https://github.com/nil8farr/pasban (عمومی). روی کامپیوتر نیلوفر: `~/Documents/AI/pasban`.
 

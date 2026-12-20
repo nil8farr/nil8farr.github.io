@@ -64,7 +64,8 @@ const shareImage = site.seo.image ? new URL(site.seo.image, Astro.site) : undefi
   {shareImage && site.seo.imageAlt && <meta property="og:image:alt" content={site.seo.imageAlt}>}
   <meta name="twitter:card" content="summary">
   <meta name="theme-color" content="#FCFCFD">
-  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <!-- با هر تغییر آیکون سایت، عدد v را یکی بالا ببرید تا مرورگرها آیکون تازه را بگیرند. -->
+  <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml">
   <!-- قلم متن فارسی زودتر بارگذاری می‌شود تا متن بالای صفحه بعد از رسیدن قلم جابه‌جا نشود. -->
   <link rel="preload" href={vazirmatn400} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={vazirmatn800} as="font" type="font/woff2" crossorigin>

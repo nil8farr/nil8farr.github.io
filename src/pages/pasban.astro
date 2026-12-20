@@ -4,6 +4,8 @@ import Base from '../layouts/Base.astro';
 import '../styles/pasban.css';
 import { frontmatter as c } from '../copy/home.md';
 import { frontmatter as p } from '../copy/pasban.md';
+import vazirmatn700 from '@fontsource/vazirmatn/files/vazirmatn-arabic-700-normal.woff2?url';
+import vazirmatnLatin400 from '@fontsource/vazirmatn/files/vazirmatn-latin-400-normal.woff2?url';
 
 const ext = { target: '_blank', rel: 'noopener noreferrer', 'aria-describedby': 'new-tab-note' };
 
@@ -14,7 +16,7 @@ const rich = (text: string): Part[] =>
     i % 2
       ? [{ kind: 'code', value: chunk }]
       : chunk
-          .split(/([A-Za-z][A-Za-z0-9.\-]*(?: [A-Za-z][A-Za-z0-9.\-]*)*)/)
+          .split(/([A-Za-z](?:[A-Za-z0-9.\-]*[A-Za-z0-9])?(?: [A-Za-z](?:[A-Za-z0-9.\-]*[A-Za-z0-9])?)*)/)
           .filter(Boolean)
           .map((value) => ({ kind: /^[A-Za-z]/.test(value) ? 'latin' : 'text', value })),
   );
@@ -22,16 +24,23 @@ const faCount = (n: number) => n.toLocaleString('fa-IR') + p.skills.countSuffix;
 const copyAttrs = { 'data-done': p.copy.done, 'data-failed': p.copy.failed };
 ---
 <Base title={p.seo.title} description={p.seo.description} header={c.header} bookingHref={c.links.booking} linkedinHref={c.links.linkedin} footer={c.footer}>
+  <Fragment slot="head"><link rel="preload" href={vazirmatn700} as="font" type="font/woff2" crossorigin><link rel="preload" href={vazirmatnLatin400} as="font" type="font/woff2" crossorigin></Fragment>
   <section class="pb-hero" aria-labelledby="pb-title"><div class="wrap"><div class="pb">
     <h1 id="pb-title">{p.hero.title}</h1>
     <p class="pb-lead">{rich(p.hero.lead).map((x) => x.kind === 'latin' ? <bdi>{x.value}</bdi> : x.value)}</p>
-    <a class="btn ghost" href={p.links.github} {...ext}>{p.hero.button}</a>
+    <a class="btn ghost pb-github" href={p.links.github} {...ext}><svg class="pb-github-mark" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>{p.hero.button}</a>
   </div></div></section>
 
   <section class="pb-sec" aria-labelledby="pb-ex-title"><div class="wrap"><div class="pb">
     <h2 id="pb-ex-title">{p.examples.title}</h2>
     <ul class="pb-ex">
-      {p.examples.items.map((x: any) => <li><s><span class="pb-sr">قبل: </span>{x.before}</s><b><span class="pb-sr">بعد: </span>{x.after}</b><small>{x.why}</small></li>)}
+      {p.examples.items.map((x: any) => (
+        <li>
+          <p class="pb-ex-row pb-ex-before"><span class="pb-ex-tag">{p.examples.beforeLabel}<span class="pb-sr">: </span></span><s>{x.before}</s></p>
+          <p class="pb-ex-row pb-ex-after"><span class="pb-ex-tag">{p.examples.afterLabel}<span class="pb-sr">: </span></span><b>{x.after}</b></p>
+          <p class="pb-ex-why"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M22 17a2 2 0 0 1-2 2H6.828a2 2 0 0 0-1.414.586l-2.202 2.202A.71.71 0 0 1 2 21.286V5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2zM7 11h10M7 15h6M7 7h8"/></svg><span>{x.why}</span></p>
+        </li>
+      ))}
     </ul>
   </div></div></section>
 
@@ -76,7 +85,7 @@ const copyAttrs = { 'data-done': p.copy.done, 'data-failed': p.copy.failed };
     <h2 id="pb-paid-title">{p.paid.title}</h2>
     <p>{p.paid.text}</p>
     <table class="pb-table">
-      <thead><tr><th scope="col"><span class="pb-sr">{p.paid.topicLabel}</span></th><th scope="col">{p.paid.freeLabel}</th><th scope="col">{p.paid.paidLabel}</th></tr></thead>
+      <thead><tr><th scope="col"><span class="pb-sr">{p.paid.topicLabel}</span></th><th scope="col"><span class="pb-th"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></svg>{p.paid.freeLabel}</span></th><th scope="col" class="paid-col"><span class="pb-th">{p.paid.photo && <img src={p.paid.photo} alt="" width="24" height="24" loading="lazy" decoding="async" />}{p.paid.paidLabel}</span></th></tr></thead>
       <tbody>
         {p.paid.rows.map((r: any) => (
           <tr>

@@ -49,7 +49,7 @@ const shareImage = site.seo.image ? new URL(site.seo.image, Astro.site) : undefi
 <html lang="fa" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
   <!-- امنیت: هنگام رفتن به سایت‌های دیگر، فقط دامنهٔ سایت (نه آدرس کامل صفحه) فرستاده می‌شود. -->
   <meta name="referrer" content="strict-origin-when-cross-origin">
   <title>{title}</title>
@@ -69,6 +69,7 @@ const shareImage = site.seo.image ? new URL(site.seo.image, Astro.site) : undefi
   <!-- قلم متن فارسی زودتر بارگذاری می‌شود تا متن بالای صفحه بعد از رسیدن قلم جابه‌جا نشود. -->
   <link rel="preload" href={vazirmatn400} as="font" type="font/woff2" crossorigin>
   <link rel="preload" href={vazirmatn800} as="font" type="font/woff2" crossorigin>
+  <slot name="head" />
   <script is:inline src="/js/early.js"></script>
 </head>
 <body>
